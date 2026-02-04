@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff7aa2, #ffb6c1);
+      font-family: "Comic Sans MS", "Poppins", sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #ff3366;
+      font-size: 2.2rem;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      transition: 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #ff3366;
+      color: white;
+      box-shadow: 0 10px 20px rgba(255, 51, 102, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      position: absolute;
+      background: #ccc;
+      color: #666;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      left: 60%;
+      top: 60%;
+    }
+
+    .meme {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .meme img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 😍</button>
+      <button id="noBtn">no</button>
+    </div>
+
+    <div class="meme" id="meme">
+      <h2>OMG 😱💥</h2>
+      <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif" alt="Mind blown meme">
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const meme = document.getElementById("meme");
+
+    function moveNoButton() {
+      const x = Math.random() * 80;
+      const y = Math.random() * 80;
+      noBtn.style.left = x + "%";
+      noBtn.style.top = y + "%";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      meme.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
